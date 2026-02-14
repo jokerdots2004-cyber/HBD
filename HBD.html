@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С Днём Рождения!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    /* height: 100vh; <- убираем */
+    background: linear-gradient(135deg, #1a1a1a, #3a2d0f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;			
+    overflow-y: auto; 
+    color: gold;
+    flex-direction: column; /* чтобы карточки и видео не перекрывались */
+}
+
+.card {
+    background: rgba(0,0,0,0.8);
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 0 40px rgba(255,215,0,0.5);
+    text-align: center;
+    border: 2px solid gold;
+    animation: fadeIn 2s ease-in-out;
+    max-width: 600px; /* ограничиваем ширину */
+    margin: 50px auto; /* чтобы был отступ сверху и снизу */
+}
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    color: #f5e6a7;
+}
+
+.moon {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+.heart {
+    font-size: 40px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px gold; }
+}
+
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(720deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<video autoplay muted loop style="width:30%; border-radius: 0px; margin-bottom: 50px;">
+        <source src="Jenge.mp4" type="video/mp4">
+    </video>
+    <div class="moon">🌙✨</div>
+    <h1>🎉 С Днём Рождения, Акниет! 🎉</h1>
+    <p>Дорогая женгешка,</p>
+    <p>Пусть Аллаһ дарует тебе здоровье, счастье и благополучие.</p>
+    <p>Пусть твой дом будет наполнен радостью и светом 💛</p>
+    <div class="heart">❤️</div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b2e9d4e7d.mp3?filename=soft-piano-ambient-110397.mp3" type="audio/mp3">
+</audio>
+
+<script>
+for (let i = 0; i < 60; i++) {
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor =
+        "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+    confetti.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
